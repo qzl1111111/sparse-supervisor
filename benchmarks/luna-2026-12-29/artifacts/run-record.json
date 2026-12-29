@@ -1,0 +1,24 @@
+{
+  "model": "gpt-6-luna",
+  "reasoning_effort": "medium",
+  "independent_contexts": 3,
+  "runs_each": 1,
+  "date": "2026-12-29",
+  "baseline_zip_sha256": "d3906d30d102682bbaff42ec9f87773de9eeba85a78e5b5a2a24dad58d3cb053",
+  "sha256": {
+    "questions.md": "290ba311227109bbd2041b7fd56989b7c6f55c724290bbeeed7500b0d1c1d44f",
+    "rubric.md": "69e2653d1b7440423ec543f188ede4c9228663ea44374450d2f4c1ac98499611",
+    "none.md": "55d792f1d984618ab5dc21d7812203ee4ef57f1a8811a1aa5b8e9d78b746be17",
+    "previous.md": "493f2477f0c7ac72300a5a3d694455234de646138cf3d53fbd65f3a03f2166de",
+    "expanded.md": "9fb5ca660a38d328e870da715f9cecb0530ff3a63ffef2e1054747794d1266ae",
+    "previous_lectures": "a15b8c928fd56ef5f8ac9a6a4bde46be85edfa7508fb483e9f76084b708339df",
+    "previous_query": "0ee857c085c218f171ba9fff4ec221afdf10d8abac366e6d507c51899def9d6f",
+    "expanded_lectures": "0225582b053e6d0dfbb5cb2a33dab76a3fab895f59c5c58dfb278e36b60ec873",
+    "expanded_query": "d25a94a1cb58bb71db1d94079881cea0d6175872025de8287529ce2eedca5f77"
+  },
+  "conditions": {
+    "none": "仅题面，允许计算器",
+    "previous": "84 篇版本便携查询与正文",
+    "expanded": "340 篇版本便携查询与正文"
+  }
+}

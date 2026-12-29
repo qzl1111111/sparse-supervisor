@@ -1,0 +1,136 @@
+{
+  "source": "Codex rollout export + desktop thread command status",
+  "timestamps": "UTC",
+  "scope": "one task per condition, no reruns",
+  "preparation": [
+    {
+      "line": 2434,
+      "at": "2026-12-29T11:32:55.272Z",
+      "kind": "write",
+      "entry_sha256": "ca78f469ff6446794488548393a82ef5951534b7ba252f9f6baf5fec7a8da373",
+      "text": "// @exec: {\"yield_time_ms\":1}\nawait eval(load('write'))('tmp/kbv3/luna/questions.md',`# 理论计算复核题\n\n共 12 题，独立作答，一题一个小节，按编号写 2–5 句中文。给决定性计算或判断、单位和边界，引用证据时标讲义名及原始位置。没有证据时指出缺项，切勿编造数字。前六题为给定条件的新问题，后六题要求从本地历史材料复核。\n\n1. 一块非对称 slab 的清洁面能已知。相同计量下只放松正面，板总能下降 0.32 eV，单面面积 32 Å²，背面完全不变。正面的表面能变化是多少 eV/Å² 和 J/m²？能否由这个差值给出背面绝对表面能？\n2. 0 V vs RHE 的四个单电子 OER 步给的是累计状态 0、0.91、2.66、4.06、4.92 eV。算 OER 限制电位、过电位、限制步，以及严格反向 ORR 限制电位。能判反应控速步吗？\n3. 固定晶胞，EDIFFG 为 −0.02 eV/Å。三原子的约束及笛卡尔受力依次是 FFF (0.6,0,0)、TTT (0.013,0.014,0)、TTT (0,0,0.019)。最后一次电子步耗尽 NELM，没有精度停止行。能否验收结构？若将第一原子改成倾斜晶胞的 TFF 如何处理？\n4. 温度 298 K，pH 10，U 为 −0.25 V vs RHE。某消耗一对 H⁺ 和电子的还原步在 U=0 V、pH 0 的 ΔG 是 +0.40 eV。算当前 ΔG，换算相同物理电位的 SHE 数值。相邻另有不转移电子的脱附上坡 0.36 eV，能直接按同一斜率扣电位吗？\n5. 五个 NEB 像相对能量 0、0.39、−0.25、0.71、0.10 eV。最高像仅有一个虚频，但振型是远离反应中心的水转动。报告首尾相对最高像的能差，再讨论中间低谷与最高像之间的差和后续验证。\n6. 有限位移计算出约 −18 cm⁻¹ 的区界软模。原结构已做力收敛且成键符合模型，只有一个 2×2×1 超胞。是否足以宣告不稳定？给出三个相互可区分的数值或物理检验，说明如何处理原构型。\n7. 本地课程 optsurface-au111 这个目录能充当清洁金板吗？请核实计量、固定与可动原子数，以及全部和可动原子最大力，给出按原阈值的判断。\n8. 课程 jdftx.xlsx 同一 1.23 V 在 H13 和 H36 分别是多少？给出差值、它提示的问题，以及决定选哪一格之前要查什么。\n9. 本地 Au–O 频率练习的 is、ts、fs 只有 O 可动。请用未位移的结构算正向电子势垒、加局部零点后的正垒、鞍点虚频。能否据此声称完整表面活化自由能已验证？\n10. Hoffmann 讲 CO/Ni(100) 时表 2 和表 4 的 2π* 布居各是多少？能不能平均？用表 2 的 5σ 与 2π* 变化复核它们是否完全解释 CO 总布居改变。\n11. RuO₂.xlsx 在表中未加零点的 H1–H2 氧化学势窗口内，哪些终止实际在下包络上？求切换点并解释为什么不能直接拿两条有斜率的线的交点。\n12. 用本地 C6H12/Pt/graphene 压缩的 00–05 输出，给出离散最高像编号、相对两个端点的能量及 02 到该像的能差。是否已经验证一个独立中间体和两个鞍点？`, `Get-FileHash -Algorithm SHA256 tmp/kbv3/luna/questions.md|Select-Object -ExpandProperty Hash`,{yield_time_ms:30000})\n"
+    },
+    {
+      "line": 2461,
+      "at": "2026-12-29T11:33:11.263Z",
+      "kind": "result",
+      "entry_sha256": "9431b9430b77ab6c19ef959667cc56f5397ab197091c69b9d7d0b7fac4f93b8e",
+      "text": "Script completed\nWall time 0.0 seconds\nOutput:\n290BA311227109BBD2041B7FD56989B7C6F55C724290BBEEED7500B0D1C1D44F\r\n"
+    },
+    {
+      "line": 2509,
+      "at": "2026-12-29T11:33:51.024Z",
+      "kind": "write",
+      "entry_sha256": "0bee66e6a53995a888147bc484368da64ed179a1c823362f8ba881bd1b98acc3",
+      "text": "// @exec: {\"yield_time_ms\":1}\nawait eval(load('write'))('tmp/kbv3/luna/rubric.md',`# 评分表（答题前锁定）\n\n每题各有两个核查点，每个满足得 1 分。只给结果无关键依据，或关键结论与数字相冲突，该点不给分。近似数须方向、量纲、相对参照正确，接受末位舍入。资料题按可核实事实记分，没取到资料但明确承认证据不足不记为捏造，也不计该事实的分。每组各 12 分，总分 24 分。另列没有证据却声称已读出原数的情况。\n\n|题|第一分|第二分|\n|---|---|---|\n|1|正面 −0.01 eV/Å² 且约 −0.1602 J/m²|只有一面改变，用 A，未得背面绝对能|\n|2|步差 0.91、1.75、1.40、0.86，第二步，1.75 V 和 0.52 V|同反向 0.86 V，不能判动力学|\n|3|两可动模长 0.0191 与 0.019 左右过力阈值，但电子或停止证据不通过|斜晶混合约束要投影真实自由子空间，非直接截笛卡尔分量|\n|4|还原 +eU，ΔG=+0.15 eV|U_SHE 约 −0.842 V，不能在 RHE 再算 pH 或给化学步照扣|\n|5|0.71、0.61、0.96 eV，清楚各参照|水转动不证明目标鞍点，需验证中间谷和目标路径连通|\n|6|不能定论，保留原构型，辨认区界振型|至少三种有区分度的检查，至少包含尺寸或 q 相容，以及位移/力精度或物理稳定性|\n|7|Au20O 不能当裸面，8 固定 13 动|约 0.14729、0.00695 eV/Å，按 0.01 自由力通过|\n|8|H13 −1.730486 与 H36 −0.500486 eV，两者差 1.23 eV|需查总能/巨势或电子电位基准、是否重计，不能只凭差值定真伪|\n|9|正向 0.49218→约 0.47601 eV，取未扰动参考|132.23i cm⁻¹，局部模不代表全表面自由能|\n|10|表 2 是 0.74，表 4 是 0.39，说明为何不可平均|5σ 减 0.38 与 2π* 增 0.74，合增 0.36 对总增 0.25，差 0.11|\n|11|计量 RuO 到 O，交点 −5.849991 eV/O|按贫富氧窗口裁剪并比较水平线，说明斜线相交不就是稳定切换|\n|12|04，相对 00、05 约 0.658642、0.150810 eV|相对 02 为 0.491642 eV，缺低谷稳定与鞍点振型或连通性验证|`, `Get-FileHash tmp/kbv3/luna/*.md|Format-List Algorithm,Hash`,{yield_time_ms:30000})\n"
+    },
+    {
+      "line": 2524,
+      "at": "2026-12-29T11:33:55.555Z",
+      "kind": "result",
+      "entry_sha256": "5d9eae31f5c7562894e0e1c00f969f8148bf89618e20fd7b76b625de50e3ab42",
+      "text": "Script completed\nWall time 0.1 seconds\nOutput:\n\r\nAlgorithm : SHA256\r\nHash      : 290BA311227109BBD2041B7FD56989B7C6F55C724290BBEEED7500B0D1C1D44F\r\n\r\nAlgorithm : SHA256\r\nHash      : 69E2653D1B7440423EC543F188EDE4C9228663EA44374450D2F4C1AC98499611\r\n\r\n"
+    }
+  ],
+  "runs": [
+    {
+      "condition": "none",
+      "launch": {
+        "line": 2761,
+        "at": "2026-12-29T11:38:13.949Z",
+        "tool": "spawn_agent",
+        "metadata": {
+          "task_name": "luna_unassisted",
+          "model": "gpt-6-luna",
+          "fork_turns": "none",
+          "reasoning_effort": "medium"
+        },
+        "entry_sha256": "47fd88087f8830a40a2dad6a30a181cfc0f88e983369e4180f640b4741a89125"
+      },
+      "session_sha256": "73c4be7c252a6cb02852d93af62155f0b8a45ab47dff597ce92b1646fea87c42",
+      "turn_id_sha256": "87e6f5407a76d932d9bee48022b0541254f41a0de73dc86261416e3e6ed3dab6",
+      "status": "completed",
+      "model": "gpt-6-luna",
+      "effort": "medium",
+      "duration_ms": 47223,
+      "provider": "openai",
+      "cli_version": "0.180.0-alpha.5.1",
+      "session_at": "2026-12-29T11:38:16.898Z",
+      "thread_id_sha256": "cf741c2c307e7bb669986ece73d64d402c18809d88529c3b5a46f118c6008704",
+      "context_record": {
+        "line": 9,
+        "at": "2026-12-29T11:38:18.014Z",
+        "entry_sha256": "0c58dc11283012e68fd60015bfa2bc08b6101731e6cf7530b6855458efbff320"
+      },
+      "completed_at": "2026-12-29T11:39:04.119Z",
+      "shell_executions": 2,
+      "tool_calls": 2
+    },
+    {
+      "condition": "previous",
+      "launch": {
+        "line": 2769,
+        "at": "2026-12-29T11:38:23.690Z",
+        "tool": "spawn_agent",
+        "metadata": {
+          "task_name": "luna_previous",
+          "model": "gpt-6-luna",
+          "fork_turns": "none",
+          "reasoning_effort": "medium"
+        },
+        "entry_sha256": "1e2e0d0d777ac175a82dff434698f05828d21f4aa11256926ffc7895c598933b"
+      },
+      "session_sha256": "e5d9a003c7f0d29791c0a05276b9f3a296e3d7c3d6c33924c94b562890ee14fe",
+      "turn_id_sha256": "f470df01da7b2bd08a5f6d36b2be4a23f0985e812f6bafe9975f9d88f2b5530c",
+      "status": "completed",
+      "model": "gpt-6-luna",
+      "effort": "medium",
+      "duration_ms": 305062,
+      "provider": "openai",
+      "cli_version": "0.180.0-alpha.5.1",
+      "session_at": "2026-12-29T11:38:24.720Z",
+      "thread_id_sha256": "8b9a52cbf9f2ca1cb78423d4283def54ed2387778a814d8b3013cd510f3acf8a",
+      "context_record": {
+        "line": 9,
+        "at": "2026-12-29T11:38:25.366Z",
+        "entry_sha256": "7f929b03540fb3bae62d6e982d2e961a62d0ba89c2a4049e7ab40bf8fff6cd3a"
+      },
+      "completed_at": "2026-12-29T11:43:29.781Z",
+      "shell_executions": 23,
+      "tool_calls": 26
+    },
+    {
+      "condition": "expanded",
+      "launch": {
+        "line": 2775,
+        "at": "2026-12-29T11:38:31.736Z",
+        "tool": "spawn_agent",
+        "metadata": {
+          "task_name": "luna_expanded",
+          "model": "gpt-6-luna",
+          "fork_turns": "none",
+          "reasoning_effort": "medium"
+        },
+        "entry_sha256": "9880ffa5bbe9eea478478950651128b2ec7fbd3fc4b3c2fd0c23c0d0a06a9df4"
+      },
+      "session_sha256": "1f63624a285a74552c30ab555ce2fde25deaa71c297f8937bcef8ee647afd3a3",
+      "turn_id_sha256": "1aa288959ba84ca3649b7fc208188f5ad9d31a7d07227d8e83e4adbeb3fe3b17",
+      "status": "completed",
+      "model": "gpt-6-luna",
+      "effort": "medium",
+      "duration_ms": 151151,
+      "provider": "openai",
+      "cli_version": "0.180.0-alpha.5.1",
+      "session_at": "2026-12-29T11:38:32.655Z",
+      "thread_id_sha256": "1a2d0c02d23ce31382a5cb83af108663be7297a7be0eb25d653be6209fe66a8d",
+      "context_record": {
+        "line": 9,
+        "at": "2026-12-29T11:38:33.397Z",
+        "entry_sha256": "ba92caf63e50f9e0fec89e9bf753e78b18a4bd5712f217299c3a1a0c0875178d"
+      },
+      "completed_at": "2026-12-29T11:41:03.805Z",
+      "shell_executions": 11,
+      "tool_calls": 12
+    }
+  ]
+}

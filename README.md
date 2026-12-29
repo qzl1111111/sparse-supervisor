@@ -28,6 +28,10 @@ The included deterministic router makes allocation reproducible. Version 2.0 use
 
 The current version does **not** run benchmarks automatically. Registry quality still depends on traceable benchmark sources and reviewed outcome records; placeholder or self-reported entries are not verified expertise.
 
+## Computational catalysis benchmark
+
+[Inspect the Luna test archive](benchmarks/luna-2026-12-29/) for the twelve questions, prespecified rubric, three original answer files, redacted tool traces and an offline verifier. The largest gain came from retrieving local evidence. Each condition was run once with unblinded grading. The private libraries are excluded.
+
 ## Offline theory checks
 
 The [theory helper](skills/sparse-supervisor/references/theory-checks.md) gives a specialist a short procedure, evidence requirements, explicit limits and a machine-checkable input schema. It includes eight original examples of scientific checks. Run it locally with Python 3.11+.
