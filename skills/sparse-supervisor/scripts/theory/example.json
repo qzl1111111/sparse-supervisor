@@ -1,0 +1,12 @@
+{
+  "oer_steps_eV": [
+    1.07,
+    1.57,
+    1.33,
+    0.95
+  ],
+  "four_single_electron_steps": true,
+  "same_reverse_path": true,
+  "zero_V_RHE": true,
+  "standard_1_23_V": true
+}

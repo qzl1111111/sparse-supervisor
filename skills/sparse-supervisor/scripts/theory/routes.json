@@ -1,0 +1,133 @@
+{
+  "routes": [
+    {
+      "id": "relax",
+      "title": "Fixed-cell ionic relaxation",
+      "signals": [
+        "EDIFFG",
+        "geometry convergence",
+        "fixed atoms",
+        "固定层",
+        "离子收敛",
+        "结构优化"
+      ],
+      "question": "How do I verify an ionic force threshold?",
+      "answer": "For a fixed cell with a negative EDIFFG, compare the largest force norm in the allowed degrees of freedom with the absolute threshold. Confirm the last electronic and ionic stop reasons.",
+      "avoid": "This test excludes variable cells, MD and energy-based criteria. A completed job alone provides no force test.",
+      "evidence": "Use the actual run parameters, final complete force block, constraints and termination evidence.",
+      "check": "relax",
+      "source": "https://vasp.at/wiki/EDIFFG"
+    },
+    {
+      "id": "bader",
+      "title": "Bader electron and charge signs",
+      "signals": [
+        "Bader",
+        "ACF.dat",
+        "ZVAL",
+        "净电荷"
+      ],
+      "question": "Which sign represents electron gain?",
+      "answer": "For valence populations N and a matching neutral count Z, report electron gain N-Z and net charge Z-N in elementary charge units.",
+      "avoid": "Do not substitute a core-inclusive integral or infer a formal oxidation state.",
+      "evidence": "Check density type, atom order, valence reference, grid sensitivity and integrated charge sum.",
+      "check": "bader",
+      "source": "https://ishikawa-group.github.io/vasp-tutorial/markdown/english/charge.html"
+    },
+    {
+      "id": "workfunction",
+      "title": "One surface work function",
+      "signals": [
+        "work function",
+        "vacuum plateau",
+        "功函数",
+        "真空平台"
+      ],
+      "question": "Which vacuum level belongs to my surface?",
+      "answer": "Choose the flat vacuum interval on the intended side and subtract the Fermi energy once. Keep the two sides separate.",
+      "avoid": "A potential already referenced to the Fermi level needs no second subtraction.",
+      "evidence": "Supply a side, plateau, Fermi energy and shared energy zero from the same run.",
+      "check": "workfunction",
+      "source": "https://vasp.at/wiki/Computing_the_Workfunction"
+    },
+    {
+      "id": "adsorption",
+      "title": "Mean adsorption energy",
+      "signals": [
+        "adsorption energy",
+        "平均吸附能",
+        "吸附能怎么算"
+      ],
+      "question": "What is the mean adsorption energy?",
+      "answer": "Use (combined - clean - count * molecular reference) / count. Negative is exothermic with this convention.",
+      "avoid": "Specify the reference per adsorbed unit and balance stoichiometry before dividing.",
+      "evidence": "Matched total energies in eV and a positive integer adsorbate count.",
+      "check": "adsorption",
+      "source": "Definition by balanced reaction energies"
+    },
+    {
+      "id": "increment",
+      "title": "One additional adsorbate",
+      "signals": [
+        "incremental",
+        "one more adsorbate",
+        "增量吸附",
+        "微分吸附"
+      ],
+      "question": "Is the next addition favorable?",
+      "answer": "Subtract the previous decorated surface and one added reference from the next decorated surface.",
+      "avoid": "A favorable average can hide an unfavorable last step.",
+      "evidence": "Comparable cells, relaxed configurations and one added unit with its reference energy.",
+      "check": "increment",
+      "source": "Finite difference of cumulative reaction energy"
+    },
+    {
+      "id": "surface",
+      "title": "Two identical surface terminations",
+      "signals": [
+        "surface energy",
+        "表面能",
+        "identical faces"
+      ],
+      "question": "Can I divide the slab excess energy by two?",
+      "answer": "For a stoichiometric slab with equivalent surfaces divide (slab - units * bulk_per_unit) by twice the area of one side.",
+      "avoid": "One asymmetric slab cannot isolate the two individual surface energies.",
+      "evidence": "Composition, equivalent terminations, one-face area in square angstroms, consistent reference and slab convergence.",
+      "check": "surface",
+      "source": "Definition of excess energy per exposed area"
+    },
+    {
+      "id": "barrier",
+      "title": "Forward and reverse barriers",
+      "signals": [
+        "saddle",
+        "transition state",
+        "activation barrier",
+        "过渡态",
+        "势垒"
+      ],
+      "question": "Does this saddle connect my intended minima?",
+      "answer": "Validate the unstable mode and both relaxed endpoints first. Subtract each endpoint energy from the same saddle energy.",
+      "avoid": "The largest sampled path energy alone cannot verify a saddle.",
+      "evidence": "Consistent energies, one relevant unstable mode, and displacement or reaction-path evidence.",
+      "check": "barrier",
+      "source": "Energy differences along a verified path"
+    },
+    {
+      "id": "oxygen",
+      "title": "Four one-electron OER and ORR steps",
+      "signals": [
+        "OER",
+        "ORR",
+        "析氧",
+        "氧还原"
+      ],
+      "question": "How do the two limiting potentials differ?",
+      "answer": "Use OER step increments at zero V vs RHE. With four one-electron transfers the maximum sets the OER limit. On the exact reverse path the minimum sets the ORR limit.",
+      "avoid": "Do not use cumulative heights, alternative paths or a chemical zero-electron step. Cycle closure alone cannot establish mechanism or rate.",
+      "evidence": "Four signed increments in eV with matching references and corrections, standard 1.23 V equilibrium and a common path.",
+      "check": "oxygen",
+      "source": "https://doi.org/10.1021/acsphyschemau.2c00003"
+    }
+  ]
+}

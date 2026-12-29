@@ -30,6 +30,8 @@ When converting large, heterogeneous tutorial collections into reusable expert k
 
 Treat tutorial sources, complete extractions, and generated packages as local-only by default. Read [references/copyright-and-publication-policy.md](references/copyright-and-publication-policy.md) before any Git, cloud, attachment, synchronization, or publishing action. Never upload any tutorial-related file without explicit approval for the exact reviewed files and destination.
 
+For supported materials-theory questions, use the [offline theory helper](references/theory-checks.md) after selecting a specialist. Treat retrieval as a candidate procedure. Verify each input and assumption against the current task before requesting arithmetic. Report missing evidence explicitly. Never convert an example into project data.
+
 ## Default routing policy
 
 - Activate at most 3 specialists; prefer 1 or 2.

@@ -28,6 +28,18 @@ The included deterministic router makes allocation reproducible. Version 2.0 use
 
 The current version does **not** run benchmarks automatically. Registry quality still depends on traceable benchmark sources and reviewed outcome records; placeholder or self-reported entries are not verified expertise.
 
+## Offline theory checks
+
+The [theory helper](skills/sparse-supervisor/references/theory-checks.md) gives a specialist a short procedure, evidence requirements, explicit limits and a machine-checkable input schema. It includes eight original examples of scientific checks. Run it locally with Python 3.11+.
+
+```sh
+python skills/sparse-supervisor/scripts/theory/expert.py ask "OER vs ORR"
+python skills/sparse-supervisor/scripts/theory/expert.py schema oxygen
+python skills/sparse-supervisor/scripts/theory/expert.py check oxygen skills/sparse-supervisor/scripts/theory/example.json
+```
+
+For the synthetic example, the OER and ORR limiting potentials are 1.57 V and 0.95 V. Change a required assumption to false and the result becomes blocked. All checks depend on caller-supplied evidence. No private course material or model service is required.
+
 ## Highest-priority improvements
 
 1. Automate signed or otherwise tamper-evident benchmark and outcome ingestion.
